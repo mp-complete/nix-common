@@ -1,5 +1,10 @@
 # pi-next extraction scope
 
+Historical extraction record: the validation contract/results below describe
+that migration, not current CI. The resource probes and mocked upstream tests
+have since been removed in favor of builds and version commands. See
+[the current check audit](flake-checks.md) before running validation.
+
 ## Common base
 
 This introduces the reusable portion of the work deployment's current

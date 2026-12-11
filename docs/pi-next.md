@@ -1,5 +1,10 @@
 # pi-next integration
 
+Validation policy: CI now checks builds and version commands, not upstream
+extension behavior. References below to resource probes, native-library loads
+and mocked notifications describe earlier integration-time validation, not
+current gates. See [Validation](#validation) and [the check audit](flake-checks.md).
+
 ## Baseline
 
 `modules/pi-next/pi.nix` exposes **wrapper utilities**, not an installation
@@ -360,50 +365,25 @@ None blocks this minimal integration; these matter when building it out later.
 
 ## Validation
 
-`checks.x86_64-linux.pi-next-api` asserts that the `pi-next` and
-`pi-coding-agent` wrapper/module APIs are identical and export no base package,
-installation buckets, or public overlay.
-The independent consumer also checks that global skills have no Pi-specific
-source or selection.
+`checks.x86_64-linux.pi-next` builds the complete base wrapper through `.wrap`,
+merges it into a standalone Home Manager package environment, and runs its
+`pi-next --version` in a disposable HOME. This folds the previous package-merge
+check into one build-oriented gate.
 
-`checks.x86_64-linux.pi-next` builds the base through `.wrap`'s module evaluation
-and tests explicit installation in a standalone Home Manager fixture without
-`ai`, base, or desktop modules. `checks.x86_64-linux.pi-next-coexistence` builds
-its actual Home Manager package environment to catch package collisions. The
-`pi-next` smoke check runs the real binary in a disposable HOME,
-checking native resources, absence of legacy tools/prompts/skills, default
-and overridden config paths (including spaces), package/MCP subcommand dispatch,
-and blocked self-updates. It also checks the generated Exa registration while
-same-name disabled entries in disposable agent directories prevent remote
-connections. It checks interactive-shell command/tool/skill registration and
-native zigpty loading without spawning a shell, monitor or agent. It makes no
-model calls and uses no real credentials. It also checks the official notifier's
-wrapper selection, questionnaire lazy loading/visibility, Plannotator assets and
-commands, and native node-pty loading. It never launches a review browser.
+Run `nix build .#checks.x86_64-linux.pi-next --no-link` for that check or
+`bash tests/validate.sh --build` for the full small validation suite. The separate
+`example` consumer evaluates NixOS and Home Manager derivations, builds renamed
+Pi/tmux wrappers and the selected global skill bundle, and runs version commands.
+These checks require no real credentials or model calls.
 
-`checks.x86_64-linux.pi-next-notify` runs the official source in an isolated JS
-context with fake environment/stdout/process-launch functions. It asserts
-settled-only registration and the OSC 777, OSC 99 and Windows-toast payloads.
+Exact exported API shapes, command/tool/skill lists, notification payloads,
+private extension UI imports and native addon runtime loads are no longer CI
+contracts. A successful build/version command does not prove that extensions
+load or work in a session. Interactive login, authenticated MCP, inference,
+provider/subagent execution and full host builds are also outside this suite.
+This deliberately trades runtime coverage for low-maintenance dependency updates;
+use targeted manual checks when changing an integration.
 
-`checks.x86_64-linux.pi-next-skills` independently verifies the declared
-`mk-pi-extension` skill with a fresh HOME and `--no-skills`. It disables the
-declared npm package list, explicit notification extension and MCP servers for
-this check only, to isolate skill loading and avoid remote connections.
-
-Run `nix build .#checks.x86_64-linux.pi-next-skills --no-link` for the skill check
-or `nix build .#checks.x86_64-linux.pi-next --no-link` for the full wrapper.
-Run `nix build .#checks.x86_64-linux.pi-next-notify --no-link` for mocked notification tests.
-For untracked dependency/test files, use `path:$PWD` in place of `.` until they
-are tracked; no staging or activation is necessary for those builds.
-Run `nix build .#checks.x86_64-linux.pi-next-coexistence --no-link` to check that
-both Pi packages can be installed together.
-The implementation and its input pin are owned by nix-common. Consumers extend
-the wrapper and own installation; no host selections are made here.
-The baseline checks in `tests/pi-next/checks.nix` are producer-only, so consumers
-can change resources or rename the executable without inheriting hard-coded
-baseline test expectations. The separate `example` consumer imports the exported
-wrapper module under its own name, installs it via its own Home Manager bucket,
-and checks inherited resources, profile isolation and the explicitly bundled
-skill without any global Pi skill source or extra dependency inputs.
-Interactive login, authenticated MCP, provider inference and full host builds
-are outside these checks.
+The producer Pi check remains in `tests/pi-next/checks.nix`, outside the exported
+common module. Consumers own installation and their own validation policy.
+See [the check audit](flake-checks.md) for the complete before/after inventory.

@@ -31,9 +31,7 @@ jobs:
       - name: Update lock file
         run: nix flake update
       - name: Validate updated inputs
-        run: |
-          nix fmt -- --fail-on-change
-          bash tests/validate.sh --build
+        run: bash tests/validate.sh --build
       - name: Open or refresh update pull request
         id: cpr
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
@@ -47,7 +45,7 @@ jobs:
           body: |
             Automated nightly update of all flake inputs.
 
-            The updated lock file passed formatting, flake evaluation, extension tests, and smoke builds before this pull request was created, so it is merged automatically.
+            The updated lock file passed flake/consumer evaluation, local scan-guard tests, and representative wrapper/daemon builds before this pull request was created, so it is merged automatically.
       # Pull requests opened with GITHUB_TOKEN do not trigger other workflows, so
       # the validation above is the gate. Only a validated head commit is merged.
       - name: Merge validated update pull request

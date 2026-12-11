@@ -170,7 +170,9 @@ nix build .#nvim --no-link
 bash tests/validate.sh --build
 ```
 
-The validation script evaluates a **separate consumer flake** with a different identity, state version, extra input, custom skill source, and renamed wrapper. It also tests Copilot without configured credentials, evaluates flake outputs, runs local extension tests, and builds representative wrapper/daemon checks. It performs no activation and requires no work/personal credentials.
+The validation script evaluates a **separate consumer flake** with a different identity, state version, extra input, custom skill source, and renamed wrappers. It forces NixOS and Home Manager derivation evaluation (including their built-in assertions), checks source boundaries, and runs the local scan-guard unit tests. With `--build`, it also builds the selected consumer skill bundle, runs tmux/Pi version commands, and builds the producer's Pi Home Manager package environment and daemon runners. It requires no work/personal credentials.
+
+Checks are deliberately build-oriented for a single-user shared flake: no exact upstream tool/skill inventories, private extension imports, mocked upstream notification tests, or upstream skill file-layout assertions. Formatting remains available through `nix fmt`, but is not a CI or lock-update gate. Root `nix flake check` evaluates package outputs; it does **not** build every exported package or a full consumer system. Use targeted `nix build` commands for tools you change. See [the check audit](docs/flake-checks.md) for the full inventory and trade-offs.
 
 The example's relative input is overridden explicitly in the test script for compatibility with Nix 2.26 Git-subdirectory resolution. See [example/README.md](example/README.md) before copying the fixture as a real repository.
 
