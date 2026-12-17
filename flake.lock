@@ -143,11 +143,11 @@
     "matt-pocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797408440,
-        "narHash": "sha256-V1gRjNynwS7h9vvNZFKvV4q9OqxQ4WM87QyYiLeGOP8=",
+        "lastModified": 1797499423,
+        "narHash": "sha256-DyMKTrOgl2y2Zzw8jMeSJmXpaeDROrUUjrPlN+H3fsM=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+        "rev": "61703f8f71d668e40369940cc95e0d758d02e67b",
         "type": "github"
       },
       "original": {
@@ -189,11 +189,11 @@
         "qmd": "qmd"
       },
       "locked": {
-        "lastModified": 1797353025,
-        "narHash": "sha256-4uK4tPdMQg8RyNvA8+sGc1XQYN2Lx/N35DkrYJv/tss=",
+        "lastModified": 1797496920,
+        "narHash": "sha256-I7fk4tGkia2LYRkGFY0kQ9/H6VpYg9cVT3cTahUO7Ms=",
         "owner": "openclaw",
         "repo": "nix-openclaw",
-        "rev": "9337817e301799189e25e3c160f91e17ed06665b",
+        "rev": "5044dee1b868b1f37b032d7af4eec6bbbb6af1e6",
         "type": "github"
       },
       "original": {
@@ -512,11 +512,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797417778,
-        "narHash": "sha256-5PILDH03OwpNGydyL3PVZJ75NZxFNq4d2IildPMszjY=",
+        "lastModified": 1797495336,
+        "narHash": "sha256-y8osu5eJrkXA0Fq+bakHiQyQmsm8rWJJtHpYa/jLuek=",
         "owner": "max-sixty",
         "repo": "worktrunk",
-        "rev": "f04763269500698b263b42dcf0c301fe3f6fc481",
+        "rev": "7b983960e5beba90bd527b839b15ce887dd42410",
         "type": "github"
       },
       "original": {
